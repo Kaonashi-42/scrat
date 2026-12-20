@@ -52,7 +52,7 @@ jobs:
           HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: echo "sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ steps.resolve.outputs.sha }}
           # Full history and tags: the bump is derived from the commits written
@@ -73,7 +73,9 @@ jobs:
 
       # set-version.sh shells out to `cargo update`, so Cargo.lock stays in
       # sync with the bumped version.
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
         if: steps.version.outputs.bump != 'none'
 
       # The tag is what build-release.yml checks out later, so it must carry
