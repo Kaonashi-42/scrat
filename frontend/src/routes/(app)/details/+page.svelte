@@ -14,11 +14,11 @@
     type CategoryDto,
     type TransactionDto,
     type RangeMode,
-  } from "$lib/api";
-  import DateRangePicker from "$lib/DateRangePicker.svelte";
-  import * as breakdown from "$lib/breakdown";
-  import { pageViewState } from "$lib/pageCache";
-  import { describeError, t, type MessageKey } from "$lib/i18n.svelte";
+  } from "#lib/api.ts";
+  import DateRangePicker from "#lib/DateRangePicker.svelte";
+  import * as breakdown from "#lib/breakdown.ts";
+  import { pageViewState } from "#lib/pageCache.ts";
+  import { describeError, t, type MessageKey } from "#lib/i18n.svelte.ts";
   import {
     ArrowUpRight,
     ChevronLeft,
@@ -79,7 +79,7 @@
   // never rests on the color boundary alone.
   const SLICE_GAP = 2;
 
-  // The three constants the arc math in `$lib/breakdown` needs, bundled once
+  // The three constants the arc math in `#lib/breakdown` needs, bundled once
   // so no call site can pass a mismatched set.
   const DONUT = { circumference: CIRCUMFERENCE, sliceGap: SLICE_GAP, palette: PALETTE };
 
@@ -137,7 +137,7 @@
   let error = $state("");
 
   // Everything on this page the user set by hand, kept across navigation —
-  // see `$lib/pageCache`. The transactions themselves are not cached; they're
+  // see `#lib/pageCache`. The transactions themselves are not cached; they're
   // re-fetched on every mount as usual.
   const view = pageViewState("details", () => ({
     rangeMode: "month" as RangeMode,
@@ -774,22 +774,22 @@
   <div class="range-buttons">
     <button
       type="button"
-      class:active={rangeMode === "month"}
+      class={{ active: rangeMode === "month" }}
       onclick={() => setRange("month")}>{t("details.month")}</button
     >
     <button
       type="button"
-      class:active={rangeMode === "year"}
+      class={{ active: rangeMode === "year" }}
       onclick={() => setRange("year")}>{t("details.year")}</button
     >
     <button
       type="button"
-      class:active={rangeMode === "all"}
+      class={{ active: rangeMode === "all" }}
       onclick={() => setRange("all")}>{t("details.allTime")}</button
     >
     <button
       type="button"
-      class:active={rangeMode === "custom"}
+      class={{ active: rangeMode === "custom" }}
       onclick={() => setRange("custom")}>{t("details.setDates")}</button
     >
   </div>
@@ -812,8 +812,7 @@
       </button>
       <button
         type="button"
-        class="period-label"
-        class:stepped={rangeOffset !== 0}
+        class={["period-label", { stepped: rangeOffset !== 0 }]}
         disabled={rangeOffset === 0}
         onclick={resetPeriod}
         aria-label={rangeOffset === 0
@@ -887,8 +886,7 @@
 
   <button
     type="button"
-    class="compare-btn"
-    class:active={compareActive}
+    class={["compare-btn", { active: compareActive }]}
     disabled={!canCompare}
     aria-pressed={compareActive}
     onclick={toggleCompare}
@@ -927,8 +925,7 @@
 {#snippet eyeToggle(panel: PanelKey, categoryId: string, name: string, hidden: boolean)}
   <button
     type="button"
-    class="eye-btn"
-    class:is-hidden={hidden}
+    class={["eye-btn", { "is-hidden": hidden }]}
     aria-pressed={hidden}
     title={hidden ? t("details.show", { name }) : t("details.hide", { name })}
     aria-label={hidden ? t("details.show", { name }) : t("details.hide", { name })}
@@ -962,7 +959,7 @@
            difference survives being printed, and being colour-blind. -->
       <span class="delta-arrow" aria-hidden="true">{row.deltaMinor > 0 ? "▲" : "▼"}</span>
       <span class="delta-amount">{formatDelta(row.deltaMinor, currency)}</span>
-      {@const ratio = formatRatio(row)}
+      {const ratio = $derived(formatRatio(row))}
       {#if ratio}<span class="delta-ratio">{ratio}</span>{/if}
     {/if}
   </span>
@@ -1063,13 +1060,13 @@
   allTxnsB: TransactionDto[];
   hidden: { categoryId: string; name: string; amountMinorUnits: number }[];
 })}
-  {@const label = p.label}
-  {@const panelKey = p.panelKey}
-  {@const total = p.total}
-  {@const slices = p.slices}
-  {@const hidden = p.hidden}
+  {const label = $derived(p.label)}
+  {const panelKey = $derived(p.panelKey)}
+  {const total = $derived(p.total)}
+  {const slices = $derived(p.slices)}
+  {const hidden = $derived(p.hidden)}
   <div class="graph-column">
-    <div class="graph-graphics" class:comparing={compareActive}>
+    <div class={["graph-graphics", { comparing: compareActive }]}>
       <h2 class="panel-title">
         {label}
         <!-- The key for the inner ring, and the only place the comparison
@@ -1132,13 +1129,12 @@
               stroke-width={SLICE_WIDTH}
             />
             {#each slices as slice (slice.categoryId)}
-              {@const dasharray = `${slice.animatedLength} ${CIRCUMFERENCE - slice.animatedLength}`}
+              {const dasharray = $derived(`${slice.animatedLength} ${CIRCUMFERENCE - slice.animatedLength}`)}
               <!-- body + tube shading share one group, so the group opacity
                    composites them as a single translucent pane rather than
                    each layer fading independently -->
               <g
-                class="slice"
-                class:dimmed={hoveredCategoryId !== null && hoveredCategoryId !== slice.categoryId}
+                class={["slice", { dimmed: hoveredCategoryId !== null && hoveredCategoryId !== slice.categoryId }]}
                 role="presentation"
                 onmouseenter={() => (hoveredCategoryId = slice.categoryId)}
                 onmouseleave={() => (hoveredCategoryId = null)}
@@ -1167,7 +1163,7 @@
             {/each}
 
             {#if compareActive}
-              {@const ringWidth = compareRingWidth(total, p.totalB)}
+              {const ringWidth = $derived(compareRingWidth(total, p.totalB))}
               <circle
                 cx="100"
                 cy="100"
@@ -1178,8 +1174,7 @@
               />
               {#each compareArcs(slices) as arc (arc.categoryId)}
                 <g
-                  class="slice compare-slice"
-                  class:dimmed={hoveredCategoryId !== null && hoveredCategoryId !== arc.categoryId}
+                  class={["slice compare-slice", { dimmed: hoveredCategoryId !== null && hoveredCategoryId !== arc.categoryId }]}
                   role="presentation"
                   onmouseenter={() => (hoveredCategoryId = arc.categoryId)}
                   onmouseleave={() => (hoveredCategoryId = null)}
@@ -1231,11 +1226,11 @@
              the two extra lines go in at the same time — so the type steps
              down to keep the block inside the hole rather than colliding with
              the ring around it. -->
-        <div class="donut-center" class:compact={compareActive}>
+        <div class={["donut-center", { compact: compareActive }]}>
           <span class="total">{formatCurrency(total, currency)}</span>
           <span class="label">{label}</span>
           {#if compareActive}
-            {@const delta = total - p.totalB}
+            {const delta = $derived(total - p.totalB)}
             <span class="center-delta {favourability(panelKey, delta) ?? 'flat'}">
               {formatDelta(delta, currency)}
             </span>
@@ -1251,7 +1246,7 @@
       <ul class="legend">
         {#each slices.filter((s) => s.amountMinorUnits > 0) as slice (slice.categoryId)}
           <li
-            class:dimmed={hoveredCategoryId !== null && hoveredCategoryId !== slice.categoryId}
+            class={{ dimmed: hoveredCategoryId !== null && hoveredCategoryId !== slice.categoryId }}
             onmouseenter={() => (hoveredCategoryId = slice.categoryId)}
             onmouseleave={() => (hoveredCategoryId = null)}
           >
@@ -1267,28 +1262,27 @@
     {:else}
       <ul class="breakdown">
         {#each slices as slice (slice.categoryId)}
-          {@const hasChildren = hasVisibleSubcategories(
+          {const hasChildren = $derived(hasVisibleSubcategories(
             p.allTxns,
             p.allTxnsB,
             slice.categoryId,
-          )}
-          {@const expanded = expandedCategoryIds[panelKey].has(slice.categoryId)}
-          {@const subHidden = hiddenRows(panelKey, p.allTxns, slice.categoryId)}
+          ))}
+          {const expanded = $derived(expandedCategoryIds[panelKey].has(slice.categoryId))}
+          {const subHidden = $derived(hiddenRows(panelKey, p.allTxns, slice.categoryId))}
           <li
-            class:dimmed={hoveredCategoryId !== null && hoveredCategoryId !== slice.categoryId}
+            class={{ dimmed: hoveredCategoryId !== null && hoveredCategoryId !== slice.categoryId }}
             onmouseenter={() => (hoveredCategoryId = slice.categoryId)}
             onmouseleave={() => (hoveredCategoryId = null)}
           >
             <div class="breakdown-row">
               <button
                 type="button"
-                class="row-main"
-                class:clickable={hasChildren}
+                class={["row-main", { clickable: hasChildren }]}
                 disabled={!hasChildren}
                 onclick={() => toggleExpand(panelKey, slice.categoryId)}
               >
                 <div class="row">
-                  <span class="chevron" class:expanded class:invisible={!hasChildren}>›</span>
+                  <span class={["chevron", { expanded, invisible: !hasChildren }]}>›</span>
                   <span class="dot" style={`background-color:${slice.color}`}></span>
                   <span class="name">{slice.name}</span>
                   <span class="amount">{formatCurrency(slice.amountMinorUnits, currency)}</span>
@@ -1441,7 +1435,7 @@
       <span class="net-summary-label">{t("details.leftThisPeriod")}</span>
       <strong>{formatCurrency(netLeftMinorUnits, currency)}</strong>
       {#if compareActive}
-        {@const delta = netLeftMinorUnits - netLeftMinorUnitsB}
+        {const delta = $derived(netLeftMinorUnits - netLeftMinorUnitsB)}
         <!-- Money left over is the one figure on this page where more is
              simply better, whichever panel it came from — so unlike a
              category row it takes its verdict straight from the sign. -->

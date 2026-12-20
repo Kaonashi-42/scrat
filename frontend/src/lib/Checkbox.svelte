@@ -34,26 +34,14 @@
     ariaLabel: string;
     onpress: (event: MouseEvent) => void;
   } = $props();
-
-  /** Keeps the native `indeterminate` visual state in sync — there is no
-   * HTML attribute for it, only the DOM property. Applied to the real input
-   * so screen readers still get it. */
-  function setIndeterminate(node: HTMLInputElement, value: boolean) {
-    node.indeterminate = value;
-    return {
-      update(value: boolean) {
-        node.indeterminate = value;
-      },
-    };
-  }
 </script>
 
-<label class="checkbox" class:checked class:indeterminate class:disabled>
+<label class={["checkbox", { checked, indeterminate, disabled }]}>
   <input
     type="checkbox"
     {checked}
     {disabled}
-    use:setIndeterminate={indeterminate}
+    {@attach (node) => { node.indeterminate = indeterminate; }}
     aria-label={ariaLabel}
     onmousedown={(event) => {
       if (disabled) return;
@@ -77,7 +65,7 @@
       event.preventDefault();
     }}
   />
-  <span class="box" class:sm={size === "sm"}>
+  <span class={["box", { sm: size === "sm" }]}>
     {#if indeterminate}
       <Minus size={size === "sm" ? 11 : 13} strokeWidth={3} />
     {:else if checked}

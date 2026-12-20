@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Calendar, ChevronLeft, ChevronRight } from "@lucide/svelte";
-  import { monthNames, shortMonthNames, t, weekdayLabels } from "$lib/i18n.svelte";
+  import { monthNames, shortMonthNames, t, weekdayLabels } from "#lib/i18n.svelte.ts";
 
   type Mode = "day" | "month";
   type Ymd = { y: number; m: number; d: number };
@@ -241,7 +241,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="date-range-picker" bind:this={containerEl} onkeydown={handleKeydown}>
-  <button type="button" class="trigger" class:active={open} onclick={toggle}>
+  <button type="button" class={["trigger", { active: open }]} onclick={toggle}>
     <Calendar size={14} />
     <span>{formatShort(start)} – {formatShort(end)}</span>
   </button>
@@ -251,12 +251,12 @@
       <div class="mode-tabs">
         <button
           type="button"
-          class:active={mode === "day"}
+          class={{ active: mode === "day" }}
           onclick={() => switchMode("day")}>{t("component.byDate")}</button
         >
         <button
           type="button"
-          class:active={mode === "month"}
+          class={{ active: mode === "month" }}
           onclick={() => switchMode("month")}>{t("component.byMonth")}</button
         >
       </div>
@@ -294,11 +294,7 @@
           {#each dayCells as cell (`${cell.y}-${cell.m}-${cell.d}-${cell.inMonth}`)}
             <button
               type="button"
-              class="day-cell"
-              class:dim={!cell.inMonth}
-              class:today={isSameDay(cell, todayYmd)}
-              class:endpoint={isDayEndpoint(cell)}
-              class:in-range={dayInRange(cell)}
+              class={["day-cell", { dim: !cell.inMonth, today: isSameDay(cell, todayYmd), endpoint: isDayEndpoint(cell), "in-range": dayInRange(cell) }]}
               disabled={isFutureDay(cell)}
               onmouseenter={() => (hovered = cell)}
               onclick={() => pickDay(cell.y, cell.m, cell.d)}
@@ -310,13 +306,10 @@
       {:else}
         <div class="month-grid">
           {#each MONTH_LABELS as label, m (label)}
-            {@const cell = { y: viewYear, m, d: 1 }}
+            {const cell = $derived({ y: viewYear, m, d: 1 })}
             <button
               type="button"
-              class="month-cell"
-              class:today={viewYear === todayYmd.y && m === todayYmd.m}
-              class:endpoint={isMonthEndpoint(cell)}
-              class:in-range={monthInRange(cell)}
+              class={["month-cell", { today: viewYear === todayYmd.y && m === todayYmd.m, endpoint: isMonthEndpoint(cell), "in-range": monthInRange(cell) }]}
               disabled={isFutureMonth(cell)}
               onmouseenter={() => (hovered = cell)}
               onclick={() => pickMonth(viewYear, m)}

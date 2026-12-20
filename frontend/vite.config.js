@@ -14,7 +14,6 @@ export default defineConfig(async () => ({
       preprocess: vitePreprocess(),
       // No Node server in Tauri: static SPA with an index.html fallback.
       adapter: adapter({ fallback: "index.html" }),
-      alias: { $lib: "src/lib" },
     }),
   ],
 

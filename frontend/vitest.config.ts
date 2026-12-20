@@ -7,12 +7,12 @@ import { sveltekit } from "@sveltejs/kit/vite";
    `npm run dev` or `npm run build`.
 
    The SvelteKit plugin is loaded here purely for module resolution: it's what
-   makes `$lib/*` and `$app/*` resolve the same way they do in the real app,
+   makes `#lib/*` and `$app/*` resolve the same way they do in the real app,
    so a test imports the exact module the app does rather than a copy wired up
    differently. It also compiles `.svelte.ts` files, which is what lets a rune
    module like `session.svelte.ts` be tested at all. */
 export default defineConfig({
-  plugins: [sveltekit({ alias: { $lib: "src/lib" } })],
+  plugins: [sveltekit()],
   test: {
     /* jsdom, not node: the modules under test reach for `window` (activity
        listeners, `matchMedia`) and would otherwise have to be written around

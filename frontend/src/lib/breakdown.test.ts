@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { CategoryDto, TransactionDto } from "$lib/api";
+import type { CategoryDto, TransactionDto } from "#lib/api.ts";
 import {
   buildBreakdown,
   buildPanelRows,

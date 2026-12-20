@@ -1,9 +1,9 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
-  import { api } from "$lib/api";
-  import { session } from "$lib/session.svelte";
-  import { describeError, i18n, t } from "$lib/i18n.svelte";
+  import { api } from "#lib/api.ts";
+  import { session } from "#lib/session.svelte.ts";
+  import { describeError, i18n, t } from "#lib/i18n.svelte.ts";
 
   type Screen = "loading" | "create" | "unlock" | "fatal";
 

@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { afterNavigate } from "$app/navigation";
   import { ChevronUp, ChevronDown, X } from "@lucide/svelte";
-  import { t } from "$lib/i18n.svelte";
+  import { t } from "#lib/i18n.svelte.ts";
 
   const supported = typeof CSS !== "undefined" && "highlights" in CSS;
 

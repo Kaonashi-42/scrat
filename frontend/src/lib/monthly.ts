@@ -7,8 +7,8 @@
    test can pin a date and the page can anchor every figure on the page to one
    captured instant. */
 
-import type { TransactionDto } from "$lib/api";
-import { shortMonthNames } from "$lib/i18n.svelte";
+import type { TransactionDto } from "#lib/api.ts";
+import { shortMonthNames } from "#lib/i18n.svelte.ts";
 
 /** Chart-axis month labels in the interface language. A function rather than
  * a constant because the language can change while the app is running, and a

@@ -33,7 +33,7 @@ export interface CategoryDto {
   name: string;
   parent_id: string | null;
   /** Icon key, e.g. "house" — always set for a top-level category, always
-   * null for a subcategory. See CATEGORY_ICONS in $lib/categoryIcons.ts. */
+   * null for a subcategory. See CATEGORY_ICONS in #lib/categoryIcons.ts. */
   icon: string | null;
   is_default: boolean;
 }

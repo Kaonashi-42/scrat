@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import { api, buildCategoryOptions, type CategoryDto } from "$lib/api";
-  import CategoryCard from "$lib/CategoryCard.svelte";
-  import SearchSelect from "$lib/SearchSelect.svelte";
-  import { toast } from "$lib/toasts.svelte";
-  import { describeError, errorCode, t } from "$lib/i18n.svelte";
+  import { api, buildCategoryOptions, type CategoryDto } from "#lib/api.ts";
+  import CategoryCard from "#lib/CategoryCard.svelte";
+  import SearchSelect from "#lib/SearchSelect.svelte";
+  import { toast } from "#lib/toasts.svelte.ts";
+  import { describeError, errorCode, t } from "#lib/i18n.svelte.ts";
 
   let categories = $state<CategoryDto[]>([]);
   let loading = $state(true);
@@ -191,7 +191,7 @@
       aria-modal="true"
       aria-label={t("categories.reassignDialogLabel")}
       tabindex="-1"
-      use:autofocus
+      {@attach autofocus}
     >
       <p>{t("categories.reassignPrompt", { name: pendingDelete.category.name })}</p>
       <div class="reassign-target">

@@ -39,8 +39,7 @@
 <div class="filter-popover" bind:this={containerEl} onkeydown={handleKeydown}>
   <button
     type="button"
-    class="trigger"
-    class:active
+    class={["trigger", { active }]}
     onclick={toggle}
     aria-label={ariaLabel}
   >

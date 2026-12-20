@@ -3,7 +3,7 @@
   import DeleteButton from "./DeleteButton.svelte";
   import { CATEGORY_ICONS, iconComponentFor } from "./categoryIcons";
   import { Plus } from "@lucide/svelte";
-  import { t } from "$lib/i18n.svelte";
+  import { t } from "#lib/i18n.svelte.ts";
 
   let {
     category,
@@ -82,7 +82,7 @@
   }
 </script>
 
-<section class="card" id="category-{category.id}" class:highlight>
+<section class={["card", { highlight }]} id="category-{category.id}">
   <header>
     <span class="icon-picker" bind:this={iconPickerEl}>
       <button
@@ -99,8 +99,7 @@
           {#each CATEGORY_ICONS as option (option.key)}
             <button
               type="button"
-              class="icon-option"
-              class:selected={option.key === category.icon}
+              class={["icon-option", { selected: option.key === category.icon }]}
               aria-label={option.key}
               title={option.key}
               onclick={() => selectIcon(option.key)}
@@ -159,7 +158,7 @@
           placeholder={t("categoryCard.subcategoryPlaceholder")}
           size={Math.max(childName.length + 2, 12)}
           bind:value={childName}
-          use:autofocus
+          {@attach autofocus}
           onkeydown={(e) => {
             if (e.key === "Escape") addingChild = false;
           }}
