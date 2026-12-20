@@ -4,29 +4,46 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule: # weekly audit; tag.yml ignores non-push runs
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+# main queues instead of cancelling: tag.yml releases from each green run.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   rust:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # Runs before the slow steps: this decides the version that a green main
-      # gets released as, so a break here should surface immediately.
       - name: Release version-bump logic
         run: bash scripts/next-version-test.sh
       - uses: dtolnay/rust-toolchain@stable
         with:
-          components: clippy, rustfmt
+          components: clippy, rustfmt, llvm-tools
       - uses: Swatinem/rust-cache@v2
       - name: Install Tauri Linux deps
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: taiki-e/install-action@cargo-llvm-cov
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+      # Tests + coverage in one pass (no doctests, which llvm-cov skips).
+      - run: cargo llvm-cov --workspace --lcov --output-path lcov.info
+      - run: cargo llvm-cov report --summary-only >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: lcov.info
 
   frontend:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -43,30 +60,6 @@ jobs:
       - run: npm run test
       - run: npm run build
 
-  coverage:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: llvm-tools
-      - uses: Swatinem/rust-cache@v2
-      - name: Install Tauri Linux deps
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-      - uses: taiki-e/install-action@cargo-llvm-cov
-      - run: cargo llvm-cov --workspace --lcov --output-path lcov.info
-      - run: cargo llvm-cov report --summary-only >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: coverage-lcov
-          path: lcov.info
-
-  # Open-source dependency vulnerability scanning: cargo-audit checks Cargo.lock
-  # against the RustSec advisory-db, npm audit checks package-lock.json against
-  # the GitHub Advisory Database. Neither tool is a project dependency, so
-  # neither ships in the built app.
   security:
     runs-on: ubuntu-latest
     steps:
