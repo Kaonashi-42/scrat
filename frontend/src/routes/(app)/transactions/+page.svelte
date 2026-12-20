@@ -21,17 +21,17 @@
     type TransactionFilters,
     type TransactionSortField,
     type RangeMode,
-  } from "$lib/api";
-  import ImportCsvDialog from "$lib/ImportCsvDialog.svelte";
-  import Checkbox from "$lib/Checkbox.svelte";
-  import DeleteButton from "$lib/DeleteButton.svelte";
-  import SearchSelect from "$lib/SearchSelect.svelte";
-  import FilterPopover from "$lib/FilterPopover.svelte";
-  import DateRangePicker from "$lib/DateRangePicker.svelte";
-  import DatePicker from "$lib/DatePicker.svelte";
-  import { pageViewState } from "$lib/pageCache";
-  import { toast } from "$lib/toasts.svelte";
-  import { describeError, t, tp } from "$lib/i18n.svelte";
+  } from "#lib/api.ts";
+  import ImportCsvDialog from "#lib/ImportCsvDialog.svelte";
+  import Checkbox from "#lib/Checkbox.svelte";
+  import DeleteButton from "#lib/DeleteButton.svelte";
+  import SearchSelect from "#lib/SearchSelect.svelte";
+  import FilterPopover from "#lib/FilterPopover.svelte";
+  import DateRangePicker from "#lib/DateRangePicker.svelte";
+  import DatePicker from "#lib/DatePicker.svelte";
+  import { pageViewState } from "#lib/pageCache.ts";
+  import { toast } from "#lib/toasts.svelte.ts";
+  import { describeError, t, tp } from "#lib/i18n.svelte.ts";
   import {
     ArrowUp,
     ChevronDown,
@@ -117,7 +117,7 @@
 
   // Everything the user set by hand — range, sort, filters — plus where they
   // had scrolled to and how much of the ledger that position was measured
-  // against, kept across navigation. See `$lib/pageCache`: view state only,
+  // against, kept across navigation. See `#lib/pageCache`: view state only,
   // the rows themselves are always re-fetched on mount.
   const view = pageViewState("transactions", () => ({
     rangeMode: "month" as RangeMode,
@@ -1378,9 +1378,9 @@
 <svelte:window onmouseup={endRowDrag} bind:innerWidth={viewportWidth} />
 
 {#snippet list(items: TransactionDto[], kind: SelectionKind)}
-    {@const selected = selectionSet(kind)}
-    {@const anySelected = items.some((t) => selected.has(t.id))}
-    {@const allSelected = items.length > 0 && items.every((t) => selected.has(t.id))}
+    {const selected = $derived(selectionSet(kind))}
+    {const anySelected = $derived(items.some((t) => selected.has(t.id)))}
+    {const allSelected = $derived(items.length > 0 && items.every((t) => selected.has(t.id)))}
     <table>
       <thead>
         <tr>
@@ -1398,7 +1398,7 @@
             ></th
           >
           <th class="amount-cell">
-            <div class="column-header" class:filtered={amountFilterActive(kind)}>
+            <div class={["column-header", { filtered: amountFilterActive(kind) }]}>
               <button type="button" onclick={() => toggleSort(kind, "amount")}
                 >{t("common.amount")}</button
               >
@@ -1415,7 +1415,7 @@
                       value={minAmountFilterFor(kind)}
                       oninput={(e) =>
                         setMinAmountFilter(kind, (e.currentTarget as HTMLInputElement).value)}
-                      use:autofocus
+                      {@attach autofocus}
                       placeholder="0.00"
                     />
                   </label>
@@ -1436,8 +1436,7 @@
           </th>
           <th class="description-cell">
             <div
-              class="column-header"
-              class:filtered={descriptionFilterFor(kind).trim() !== ""}
+              class={["column-header", { filtered: descriptionFilterFor(kind).trim() !== "" }]}
             >
               <button type="button" onclick={() => toggleSort(kind, "description")}
                 >{t("common.description")}</button
@@ -1450,7 +1449,7 @@
                   value={descriptionFilterFor(kind)}
                   oninput={(e) =>
                     setDescriptionFilter(kind, (e.currentTarget as HTMLInputElement).value)}
-                  use:autofocus
+                  {@attach autofocus}
                   placeholder={t("transactions.searchDescription")}
                   spellcheck="false"
                   autocomplete="off"
@@ -1461,7 +1460,7 @@
             </div>
           </th>
           <th class="kind-cell">
-            <div class="column-header" class:filtered={typeFilterFor(kind) !== ""}>
+            <div class={["column-header", { filtered: typeFilterFor(kind) !== "" }]}>
               <button type="button" onclick={() => toggleSort(kind, "type")}>{t("transactions.type")}</button>
               <SearchSelect
                 options={typeFilterOptions}
@@ -1477,8 +1476,7 @@
           </th>
           <th class="category-cell">
             <div
-              class="column-header align-right"
-              class:filtered={categoryFilterFor(kind) !== ""}
+              class={["column-header align-right", { filtered: categoryFilterFor(kind) !== "" }]}
             >
               <button type="button" onclick={() => toggleSort(kind, "category")}
                 >{t("common.category")}</button
@@ -1497,8 +1495,7 @@
           </th>
           <th class="account-cell">
             <div
-              class="column-header align-right"
-              class:filtered={accountFilterFor(kind) !== ""}
+              class={["column-header align-right", { filtered: accountFilterFor(kind) !== "" }]}
             >
               <button type="button" onclick={() => toggleSort(kind, "account")}>{t("common.account")}</button>
               <SearchSelect
@@ -1585,22 +1582,22 @@
   <div class="range-buttons">
     <button
       type="button"
-      class:active={rangeMode === "month"}
+      class={{ active: rangeMode === "month" }}
       onclick={() => setRange("month")}>{t("details.month")}</button
     >
     <button
       type="button"
-      class:active={rangeMode === "year"}
+      class={{ active: rangeMode === "year" }}
       onclick={() => setRange("year")}>{t("details.year")}</button
     >
     <button
       type="button"
-      class:active={rangeMode === "all"}
+      class={{ active: rangeMode === "all" }}
       onclick={() => setRange("all")}>{t("details.allTime")}</button
     >
     <button
       type="button"
-      class:active={rangeMode === "custom"}
+      class={{ active: rangeMode === "custom" }}
       onclick={() => setRange("custom")}>{t("details.setDates")}</button
     >
   </div>
@@ -1696,7 +1693,7 @@
               title={expenseCollapsed ? t("transactions.showExpenses") : t("transactions.hideExpenses")}
               onclick={() => toggleCollapsed("expense")}
             >
-              <span class="chevron" class:folded={expenseCollapsed} aria-hidden="true">
+              <span class={["chevron", { folded: expenseCollapsed }]} aria-hidden="true">
                 <ChevronDown size={16} />
               </span>
               {t("common.expenses")}
@@ -1768,7 +1765,7 @@
               title={incomeCollapsed ? t("transactions.showIncome") : t("transactions.hideIncome")}
               onclick={() => toggleCollapsed("income")}
             >
-              <span class="chevron" class:folded={incomeCollapsed} aria-hidden="true">
+              <span class={["chevron", { folded: incomeCollapsed }]} aria-hidden="true">
                 <ChevronDown size={16} />
               </span>
               {t("common.income")}

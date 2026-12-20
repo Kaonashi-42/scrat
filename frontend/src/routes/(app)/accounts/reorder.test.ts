@@ -8,8 +8,8 @@ import { flushSync, mount, unmount } from "svelte";
    drag in both directions for that reason. */
 const listAccounts = vi.fn();
 const reorderAccounts = vi.fn();
-vi.mock("$lib/api", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("$lib/api")>();
+vi.mock("#lib/api.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("#lib/api.ts")>();
   return {
     ...actual,
     api: {

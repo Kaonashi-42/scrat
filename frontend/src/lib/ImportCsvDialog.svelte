@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { message } from "@tauri-apps/plugin-dialog";
-  import { toast } from "$lib/toasts.svelte";
-  import { describeError, t, tp } from "$lib/i18n.svelte";
-  import Checkbox from "$lib/Checkbox.svelte";
-  import SearchSelect from "$lib/SearchSelect.svelte";
+  import { toast } from "#lib/toasts.svelte.ts";
+  import { describeError, t, tp } from "#lib/i18n.svelte.ts";
+  import Checkbox from "#lib/Checkbox.svelte";
+  import SearchSelect from "#lib/SearchSelect.svelte";
   import { LoaderCircle, Pencil, Tags } from "@lucide/svelte";
   import {
     api,
@@ -474,8 +474,7 @@
 
     {#if !preview}
       <div
-        class="dropzone"
-        class:drag-over={dragOver}
+        class={["dropzone", { "drag-over": dragOver }]}
         role="group"
         aria-label={t("import.dropzone")}
         ondragover={handleDragOver}
@@ -716,11 +715,9 @@
           </thead>
           <tbody>
             {#each visibleRows as row, i (i)}
-              {@const invalid = row.date === null || row.amount_minor_units === null}
+              {const invalid = $derived(row.date === null || row.amount_minor_units === null)}
               <tr
-                class:invalid
-                class:likely-balance={row.is_likely_balance_row}
-                class:likely-duplicate={duplicateFlags[i] && !row.is_likely_balance_row}
+                class={{ invalid, "likely-balance": row.is_likely_balance_row, "likely-duplicate": duplicateFlags[i] && !row.is_likely_balance_row }}
                 onmouseenter={() => continueDrag(i)}
               >
                 <td class="select-cell">
@@ -737,7 +734,7 @@
                   />
                 </td>
                 <td class="date">{row.date ?? "—"}</td>
-                <td class="amount" class:income={(row.amount_minor_units ?? 0) > 0}
+                <td class={["amount", { income: (row.amount_minor_units ?? 0) > 0 }]}
                   >{row.amount_minor_units !== null
                     ? formatSignedAmount(row.amount_minor_units)
                     : "—"}</td

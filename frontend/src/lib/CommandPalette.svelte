@@ -2,8 +2,8 @@
   import { onMount } from "svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { navPages, adjacentPageHref } from "$lib/navigation";
-  import { t } from "$lib/i18n.svelte";
+  import { navPages, adjacentPageHref } from "#lib/navigation.ts";
+  import { t } from "#lib/i18n.svelte.ts";
 
   interface Command {
     id: string;
@@ -144,14 +144,14 @@
       />
       <ul class="results">
         {#each filtered as command, i (command.id)}
-          {@const showHeader = i === 0 || filtered[i - 1].section !== command.section}
+          {const showHeader = $derived(i === 0 || filtered[i - 1].section !== command.section)}
           {#if showHeader}
             <li class="section-header">{command.section}</li>
           {/if}
           <li>
             <button
               type="button"
-              class:selected={i === selectedIndex}
+              class={{ selected: i === selectedIndex }}
               onmouseenter={() => (selectedIndex = i)}
               onclick={() => run(command)}
             >

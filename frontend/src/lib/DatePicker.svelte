@@ -6,7 +6,7 @@
    * threading a "single value" mode through its pending-start/hover-range
    * logic would obscure both cases for the sake of one shared file. */
   import { Calendar, ChevronLeft, ChevronRight } from "@lucide/svelte";
-  import { monthNames, shortMonthNames, t, weekdayLabels } from "$lib/i18n.svelte";
+  import { monthNames, shortMonthNames, t, weekdayLabels } from "#lib/i18n.svelte.ts";
 
   type Ymd = { y: number; m: number; d: number };
 
@@ -143,7 +143,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="date-picker" bind:this={containerEl} onkeydown={handleKeydown}>
-  <button type="button" class="trigger" class:active={open} onclick={toggle}>
+  <button type="button" class={["trigger", { active: open }]} onclick={toggle}>
     <Calendar size={14} />
     <span>{formatShort(value)}</span>
   </button>
@@ -179,10 +179,7 @@
         {#each dayCells as cell (`${cell.y}-${cell.m}-${cell.d}-${cell.inMonth}`)}
           <button
             type="button"
-            class="day-cell"
-            class:dim={!cell.inMonth}
-            class:today={isSameDay(cell, todayYmd)}
-            class:selected={isSameDay(cell, selected)}
+            class={["day-cell", { dim: !cell.inMonth, today: isSameDay(cell, todayYmd), selected: isSameDay(cell, selected) }]}
             onclick={() => pickDay(cell.y, cell.m, cell.d)}
           >
             {cell.d}

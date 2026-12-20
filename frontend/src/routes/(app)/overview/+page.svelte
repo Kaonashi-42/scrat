@@ -11,11 +11,11 @@
     type CategoryDto,
     type RecurringChargeDto,
     type TransactionDto,
-  } from "$lib/api";
-  import SearchSelect from "$lib/SearchSelect.svelte";
+  } from "#lib/api.ts";
+  import SearchSelect from "#lib/SearchSelect.svelte";
   import { EllipsisVertical } from "@lucide/svelte";
-  import { toast } from "$lib/toasts.svelte";
-  import { describeError, t, tp, type MessageKey } from "$lib/i18n.svelte";
+  import { toast } from "#lib/toasts.svelte.ts";
+  import { describeError, t, tp, type MessageKey } from "#lib/i18n.svelte.ts";
   import {
     monthLabels,
     buildMonthlyTotals as buildMonthlyTotalsFor,
@@ -30,7 +30,7 @@
     spentInMonth,
     spentUpToDayOfMonth,
     type Scale,
-  } from "$lib/monthly";
+  } from "#lib/monthly.ts";
 
   // Matches .bar.income / .dot.savings / etc in the stylesheet below — kept
   // in sync by hand since the tooltip needs the same colors as swatch values.
@@ -438,8 +438,7 @@
 
 {#snippet chartTooltip(t: NonNullable<typeof tooltip>)}
   <div
-    class="chart-tooltip"
-    class:below={t.below}
+    class={["chart-tooltip", { below: t.below }]}
     style={`left:${t.x}px; top:${t.y}px;`}
     transition:scale={{ duration: 90, start: 0.9 }}
   >
@@ -456,7 +455,7 @@
   {#if minorUnits === 0}
     <span class="delta flat">{t("overview.noMovement")}</span>
   {:else}
-    <span class="delta" class:up={minorUnits > 0} class:down={minorUnits < 0}>
+    <span class={["delta", { up: minorUnits > 0, down: minorUnits < 0 }]}>
       {minorUnits > 0 ? "↑" : "↓"}
       {t("overview.movementThisMonth", {
         amount: formatCurrency(Math.abs(minorUnits), currencyCode),
@@ -509,7 +508,7 @@
             <span class="stat-amount muted">—</span>
             <span class="hint">{t("overview.nothingSpentEither")}</span>
           {:else}
-            <span class="stat-amount" class:over={spendDelta > 0} class:under={spendDelta < 0}>
+            <span class={["stat-amount", { over: spendDelta > 0, under: spendDelta < 0 }]}>
               {spendDelta > 0 ? "↑ " : spendDelta < 0 ? "↓ " : ""}{formatCurrency(
                 Math.abs(spendDelta),
                 currency,
@@ -590,7 +589,7 @@
       <h2>{t("overview.meanMonthlySavings")}</h2>
       <div class="month-stats">
         <div class="stat">
-          <span class="stat-amount" class:over={meanSavings < 0} class:under={meanSavings >= 0}>
+          <span class={["stat-amount", { over: meanSavings < 0, under: meanSavings >= 0 }]}>
             {formatCurrency(meanSavings, currency)}
           </span>
           <span class="hint">{t("overview.overLastMonths", { months: MONTHS_SHOWN })}</span>
@@ -616,14 +615,13 @@
         <div class="chart-wrap">
           <svg viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`} class="monthly-chart">
             {#each monthlyScale.ticks as tick (tick)}
-              {@const y = scaleY(tick, monthlyScale)}
+              {const y = $derived(scaleY(tick, monthlyScale))}
               <line
                 x1={PADDING_LEFT}
                 x2={CHART_WIDTH}
                 y1={y}
                 y2={y}
-                class="axis-gridline"
-                class:zero={tick === 0}
+                class={["axis-gridline", { zero: tick === 0 }]}
               />
               <text x={PADDING_LEFT - 8} y={y} class="axis-label" text-anchor="end"
                 >{formatCurrencyRounded(tick, currency)}</text
@@ -631,9 +629,9 @@
             {/each}
   
             {#each monthlyTotals as month, i (month.key)}
-              {@const groupX = PADDING_LEFT + i * groupWidth}
-              {@const incomeText = formatCurrency(month.income, currency)}
-              {@const expenseText = formatCurrency(month.expense, currency)}
+              {const groupX = $derived(PADDING_LEFT + i * groupWidth)}
+              {const incomeText = $derived(formatCurrency(month.income, currency))}
+              {const expenseText = $derived(formatCurrency(month.expense, currency))}
               <rect
                 x={groupX + groupWidth / 2 - barWidth - 2}
                 y={barY(month.income)}
@@ -674,8 +672,8 @@
   
             <polyline points={savingsLinePoints} class="savings-line" />
             {#each savingsPoints as p, i (monthlyTotals[i].key)}
-              {@const savingsText = formatCurrency(p.value, currency)}
-              {@const savingsMonth = monthlyTotals[i].label}
+              {const savingsText = $derived(formatCurrency(p.value, currency))}
+              {const savingsMonth = $derived(monthlyTotals[i].label)}
               <circle
                 cx={p.x}
                 cy={p.y}
@@ -704,7 +702,7 @@
       <div class="chart-header">
         <h2>{t("overview.balanceOverTime")}</h2>
         {#if hasBalanceHistory}
-          <span class="chart-note" class:up={balanceChange > 0} class:down={balanceChange < 0}>
+          <span class={["chart-note", { up: balanceChange > 0, down: balanceChange < 0 }]}>
             {balanceChange > 0 ? "↑ " : balanceChange < 0 ? "↓ " : ""}{formatCurrency(
               Math.abs(balanceChange),
               currency,
@@ -720,14 +718,13 @@
         <div class="chart-wrap">
           <svg viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`} class="monthly-chart">
             {#each balanceScale.ticks as tick (tick)}
-              {@const y = scaleY(tick, balanceScale)}
+              {const y = $derived(scaleY(tick, balanceScale))}
               <line
                 x1={PADDING_LEFT}
                 x2={CHART_WIDTH}
                 y1={y}
                 y2={y}
-                class="axis-gridline"
-                class:zero={tick === 0}
+                class={["axis-gridline", { zero: tick === 0 }]}
               />
               <text x={PADDING_LEFT - 8} y={y} class="axis-label" text-anchor="end"
                 >{formatCurrencyRounded(tick, currency)}</text
@@ -738,8 +735,8 @@
             <polyline points={balanceLinePoints} class="balance-line" />
   
             {#each balancePoints as p (p.key)}
-              {@const balanceText = formatCurrency(p.balance, currency)}
-              {@const balanceMonth = `${p.label} ${p.year}`}
+              {const balanceText = $derived(formatCurrency(p.balance, currency))}
+              {const balanceMonth = $derived(`${p.label} ${p.year}`)}
               <rect
                 x={p.x - balanceStepX / 2}
                 y={PADDING_TOP}

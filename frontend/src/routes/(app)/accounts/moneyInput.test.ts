@@ -8,8 +8,8 @@ import { flushSync, mount, unmount } from "svelte";
 const listAccounts = vi.fn();
 const establishOpeningBalance = vi.fn();
 const reconcileAccount = vi.fn();
-vi.mock("$lib/api", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("$lib/api")>();
+vi.mock("#lib/api.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("#lib/api.ts")>();
   return {
     ...actual,
     api: {
@@ -21,7 +21,7 @@ vi.mock("$lib/api", async (importOriginal) => {
   };
 });
 
-const { i18n } = await import("$lib/i18n.svelte");
+const { i18n } = await import("#lib/i18n.svelte.ts");
 const Page = (await import("./+page.svelte")).default;
 
 /* €1,234.56 on screen, anchored at €1,000.00 — so the ledger sum is €234.56,

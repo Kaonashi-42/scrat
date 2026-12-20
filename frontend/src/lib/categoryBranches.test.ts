@@ -4,7 +4,7 @@ import {
   buildCategoryBranches,
   categoryMatchesFilter,
   type CategoryDto,
-} from "$lib/api";
+} from "#lib/api.ts";
 
 function category(
   id: string,

@@ -8,11 +8,11 @@
     todayIsoDate,
     type AccountDto,
     type TransferRuleDto,
-  } from "$lib/api";
+  } from "#lib/api.ts";
   import { GripVertical } from "@lucide/svelte";
-  import DeleteButton from "$lib/DeleteButton.svelte";
-  import { toast } from "$lib/toasts.svelte";
-  import { describeError, t, tp } from "$lib/i18n.svelte";
+  import DeleteButton from "#lib/DeleteButton.svelte";
+  import { toast } from "#lib/toasts.svelte.ts";
+  import { describeError, t, tp } from "#lib/i18n.svelte.ts";
 
   let accounts = $state<AccountDto[]>([]);
   let transferRules = $state<TransferRuleDto[]>([]);
@@ -373,16 +373,12 @@
   <ul class="accounts">
     {#each accounts as account (account.id)}
       <li
-        class="account"
+        class={["account", { highlight: account.id === highlightId, dragging: account.id === draggedId, "drag-over-above": account.id === dragOverId &&
+          account.id !== draggedId &&
+          !dropsBelowTarget, "drag-over-below": account.id === dragOverId &&
+          account.id !== draggedId &&
+          dropsBelowTarget }]}
         id="account-{account.id}"
-        class:highlight={account.id === highlightId}
-        class:dragging={account.id === draggedId}
-        class:drag-over-above={account.id === dragOverId &&
-          account.id !== draggedId &&
-          !dropsBelowTarget}
-        class:drag-over-below={account.id === dragOverId &&
-          account.id !== draggedId &&
-          dropsBelowTarget}
         draggable={dragEnabledId === account.id}
         ondragstart={(e) => handleDragStart(e, account.id)}
         ondragend={handleDragEnd}
@@ -418,9 +414,8 @@
             onchange={(e) => handleRename(account, e.currentTarget.value)}
           />
           <span
-            class="computed"
-            class:provisional={!account.is_opening_balance_set &&
-              account.has_transactions}
+            class={["computed", { provisional: !account.is_opening_balance_set &&
+              account.has_transactions }]}
             >{t("accounts.balanceLabel", {
               amount: formatCurrency(account.balance_minor_units, account.currency),
             })}</span

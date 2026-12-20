@@ -4,11 +4,11 @@
   import { save, open } from "@tauri-apps/plugin-dialog";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import { getVersion } from "@tauri-apps/api/app";
-  import SearchSelect from "$lib/SearchSelect.svelte";
-  import { api, type AccountDto } from "$lib/api";
-  import { clearPageCache } from "$lib/pageCache";
-  import { toast } from "$lib/toasts.svelte";
-  import { session } from "$lib/session.svelte";
+  import SearchSelect from "#lib/SearchSelect.svelte";
+  import { api, type AccountDto } from "#lib/api.ts";
+  import { clearPageCache } from "#lib/pageCache.ts";
+  import { toast } from "#lib/toasts.svelte.ts";
+  import { session } from "#lib/session.svelte.ts";
   import {
     LANGUAGES,
     LANGUAGE_LABELS,
@@ -18,7 +18,7 @@
     t,
     tp,
     type Language,
-  } from "$lib/i18n.svelte";
+  } from "#lib/i18n.svelte.ts";
 
   const COMMON_CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "CHF", "JPY"];
 
@@ -506,7 +506,7 @@
           bind:value={currentPassphrase}
           autocomplete="current-password"
           required
-          use:autofocus
+          {@attach autofocus}
         />
       </div>
       <div class="field">
@@ -613,7 +613,7 @@
             autocomplete="off"
             aria-describedby="import-warning"
             required
-            use:autofocus
+            {@attach autofocus}
           />
         </div>
         <div class="button-row">
@@ -667,7 +667,7 @@
             autocomplete="off"
             aria-describedby="delete-warning"
             required
-            use:autofocus
+            {@attach autofocus}
           />
         </div>
         <div class="button-row">

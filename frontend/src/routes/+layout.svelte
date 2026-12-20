@@ -2,7 +2,7 @@
   import "../app.css";
   import type { Snippet } from "svelte";
   import { onMount } from "svelte";
-  import { session } from "$lib/session.svelte";
+  import { session } from "#lib/session.svelte.ts";
 
   let { children }: { children: Snippet } = $props();
 

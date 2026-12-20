@@ -7,7 +7,7 @@
    also what lets the same functions serve the main ring, the comparison ring
    and the nested subcategory rows without three copies. */
 
-import type { CategoryDto, TransactionDto } from "$lib/api";
+import type { CategoryDto, TransactionDto } from "#lib/api.ts";
 
 /** Resolves a category id to the id of the root it belongs under. A root
  * resolves to itself. */

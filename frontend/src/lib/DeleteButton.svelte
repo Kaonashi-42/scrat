@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Trash2, Check, X } from "@lucide/svelte";
-  import { t } from "$lib/i18n.svelte";
+  import { t } from "#lib/i18n.svelte.ts";
 
   let {
     label,
@@ -45,7 +45,7 @@
   });
 </script>
 
-<span class="delete-button" class:compact bind:this={rootEl}>
+<span class={["delete-button", { compact }]} bind:this={rootEl}>
   {#if confirming}
     <span class="confirm-popover">
       <span class="confirm-text">{t("component.deleteConfirm")}</span>

@@ -2,12 +2,12 @@
   import { page } from "$app/state";
   import type { Snippet } from "svelte";
   import { Pin, PinOff } from "@lucide/svelte";
-  import FindInPage from "$lib/FindInPage.svelte";
-  import Toast from "$lib/Toast.svelte";
-  import CommandPalette from "$lib/CommandPalette.svelte";
-  import { navPages } from "$lib/navigation";
-  import { session } from "$lib/session.svelte";
-  import { t } from "$lib/i18n.svelte";
+  import FindInPage from "#lib/FindInPage.svelte";
+  import Toast from "#lib/Toast.svelte";
+  import CommandPalette from "#lib/CommandPalette.svelte";
+  import { navPages } from "#lib/navigation.ts";
+  import { session } from "#lib/session.svelte.ts";
+  import { t } from "#lib/i18n.svelte.ts";
 
   let { children }: { children: Snippet } = $props();
 
@@ -43,7 +43,7 @@
 </script>
 
 <div class="shell">
-  <nav class:pinned>
+  <nav class={{ pinned }}>
     <button
       class="pin"
       onclick={togglePin}
@@ -60,7 +60,7 @@
     <ul>
       {#each navPages as link (link.href)}
         <li>
-          <a href={link.href} class:active={page.url.pathname === link.href}>
+          <a href={link.href} class={{ active: page.url.pathname === link.href }}>
             {t(link.labelKey)}
           </a>
         </li>

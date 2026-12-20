@@ -8,7 +8,7 @@
    * of name-that-lies this codebase avoids elsewhere.
    */
   import type { Snippet } from "svelte";
-  import { t } from "$lib/i18n.svelte";
+  import { t } from "#lib/i18n.svelte.ts";
 
   interface Option {
     id: string;
@@ -134,17 +134,12 @@
 <svelte:window onclick={handleWindowClick} />
 
 <div
-  class="search-select"
-  class:icon-mode={!!trigger}
-  class:open
+  class={["search-select", { "icon-mode": !!trigger, open }]}
   bind:this={containerEl}
 >
   <button
     type="button"
-    class="trigger"
-    class:icon-trigger={!!trigger}
-    class:stacked-trigger={showStacked}
-    class:active={!!trigger && value !== ""}
+    class={["trigger", { "icon-trigger": !!trigger, "stacked-trigger": showStacked, active: !!trigger && value !== "" }]}
     title={stacked ? selectedLabel : undefined}
     onclick={handleTriggerClick}
   >
@@ -177,8 +172,7 @@
             <li>
               <button
                 type="button"
-                class:selected={option.id === value}
-                class:highlighted={i === highlighted}
+                class={{ selected: option.id === value, highlighted: i === highlighted }}
                 onmouseenter={() => (highlighted = i)}
                 onclick={() => select(option.id)}
               >

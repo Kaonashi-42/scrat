@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildCategoryOptions, type CategoryDto } from "$lib/api";
+import { buildCategoryOptions, type CategoryDto } from "#lib/api.ts";
 
 function category(
   id: string,

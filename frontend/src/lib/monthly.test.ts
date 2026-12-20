@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { TransactionDto } from "$lib/api";
+import type { TransactionDto } from "#lib/api.ts";
 import {
   buildMonthlyTotals,
   buildScale,
