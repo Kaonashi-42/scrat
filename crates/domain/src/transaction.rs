@@ -108,7 +108,13 @@ impl TransactionFingerprint {
         hasher.update("|");
         hasher.update(normalized_description);
 
-        Self(format!("{:x}", hasher.finalize()))
+        Self(
+            hasher
+                .finalize()
+                .iter()
+                .map(|byte| format!("{byte:02x}"))
+                .collect(),
+        )
     }
 
     pub fn as_str(&self) -> &str {
@@ -629,6 +635,20 @@ mod tests {
         assert_eq!(
             outflow.amount().minor_units() + inflow.amount().minor_units(),
             0
+        );
+    }
+
+    #[test]
+    fn fingerprint_matches_stored_sha256_format() {
+        // Fingerprints are persisted: a dependency bump must not change them.
+        let account_id = AccountId::parse("123e4567-e89b-12d3-a456-426614174000").unwrap();
+        let date = NaiveDate::from_ymd_opt(2026, 1, 15).unwrap();
+
+        let fingerprint = TransactionFingerprint::of(account_id, date, -500, "  Whole   Foods ");
+
+        assert_eq!(
+            fingerprint.as_str(),
+            "75f1fba3097f45b834df51915ad9b876149642dbc2b46951b5dcc767aad371ab"
         );
     }
 
