@@ -2831,7 +2831,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "scrat"
-version = "0.9.1"
+version = "0.9.2"
 dependencies = [
  "chrono",
  "scrat-application",
@@ -2848,7 +2848,7 @@ dependencies = [
 
 [[package]]
 name = "scrat-application"
-version = "0.9.1"
+version = "0.9.2"
 dependencies = [
  "chrono",
  "scrat-domain",
@@ -2857,7 +2857,7 @@ dependencies = [
 
 [[package]]
 name = "scrat-domain"
-version = "0.9.1"
+version = "0.9.2"
 dependencies = [
  "chrono",
  "sha2",
@@ -2867,7 +2867,7 @@ dependencies = [
 
 [[package]]
 name = "scrat-infra-csv"
-version = "0.9.1"
+version = "0.9.2"
 dependencies = [
  "chrono",
  "csv",
@@ -2877,7 +2877,7 @@ dependencies = [
 
 [[package]]
 name = "scrat-infra-sqlite"
-version = "0.9.1"
+version = "0.9.2"
 dependencies = [
  "chrono",
  "rusqlite",
