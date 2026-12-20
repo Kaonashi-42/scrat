@@ -23,7 +23,7 @@ conditions:
 2. **Attribution required.** Any use, distribution, or derivative work of the
    Software must give clear and visible credit to the original project,
    including a link back to the original repository
-   (https://github.com/tanguy-a-dev/scrat) and a statement that it is based
+   (https://github.com/Kaonashi-42/scrat) and a statement that it is based
    on Scrat.
 
 3. **Notice preservation.** The above copyright notice, this permission

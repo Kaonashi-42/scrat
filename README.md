@@ -7,7 +7,7 @@
 <p align="center">A privacy-first, local-only personal finance desktop app.</p>
 
 <p align="center">
-  <a href="https://github.com/tanguy-a-dev/scrat/actions/workflows/ci.yml"><img src="https://github.com/tanguy-a-dev/scrat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Kaonashi-42/scrat/actions/workflows/ci.yml"><img src="https://github.com/Kaonashi-42/scrat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="./LICENSE.md"><img src="https://img.shields.io/badge/license-non--commercial-blue.svg" alt="License"></a>
   <a href="https://doc.rust-lang.org/edition-guide/rust-2024/index.html"><img src="https://img.shields.io/badge/rust-2021-orange.svg" alt="Rust edition 2021"></a>
   <a href="https://v2.tauri.app/"><img src="https://img.shields.io/badge/tauri-2-24C8DB.svg" alt="Tauri 2"></a>
