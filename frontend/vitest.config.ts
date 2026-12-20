@@ -12,7 +12,7 @@ import { sveltekit } from "@sveltejs/kit/vite";
    differently. It also compiles `.svelte.ts` files, which is what lets a rune
    module like `session.svelte.ts` be tested at all. */
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [sveltekit({ alias: { $lib: "src/lib" } })],
   test: {
     /* jsdom, not node: the modules under test reach for `window` (activity
        listeners, `matchMedia`) and would otherwise have to be written around
