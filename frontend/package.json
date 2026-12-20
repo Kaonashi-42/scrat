@@ -27,7 +27,7 @@
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^26.1.2",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.3.0",
     "svelte": "^5.62.0",
     "svelte-check": "^4.8.1",
     "typescript": "~6.0.3",
