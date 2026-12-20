@@ -1,5 +1,7 @@
 import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
+import adapter from "@sveltejs/adapter-static";
 
 // `process` is typed via @types/node, pulled in as a dev dependency for the
 // test suite (see vitest.config.ts) — it needs no suppression here.
@@ -7,7 +9,14 @@ const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  plugins: [sveltekit()],
+  plugins: [
+    sveltekit({
+      preprocess: vitePreprocess(),
+      // No Node server in Tauri: static SPA with an index.html fallback.
+      adapter: adapter({ fallback: "index.html" }),
+      alias: { $lib: "src/lib" },
+    }),
+  ],
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
