@@ -276,14 +276,10 @@ tells those two states apart across a rename.
 
 ## Git conventions
 
-- Conventional Commits (`feat:`, `fix:`, `chore:`, `style:`), with a body that
-  explains *why*, not just what changed — future-you (or future-AI) reading
-  `git log` should understand the reasoning without re-deriving it.
-- Commits should be atomic per logical change. If a session's uncommitted work
-  spans two unrelated features sharing a few touched files (e.g. two `mod`
-  declarations added to the same `lib.rs`), it's worth splitting into two
-  commits with intermediate file edits rather than one commit covering
-  everything — each commit should compile and pass tests standalone.
+- **Follow [CONTRIBUTING.md](../CONTRIBUTING.md) for every commit and PR**:
+  one-line Conventional Commits, one logical change and one commit per PR,
+  concise PR description, no `Authored-by`/`Co-Authored-By` lines on commits
+  or PRs.
 - Never commit with `-A`/broad adds without reviewing `git status` first,
   especially given the real-financial-data risk above.
 
