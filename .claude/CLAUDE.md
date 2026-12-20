@@ -119,10 +119,9 @@ Rules that follow from this, non-negotiably:
 
 ## Database
 
-- SQLCipher via `rusqlite`, **pinned to `0.32`** (see `crates/infra-sqlite/Cargo.toml`).
-  Don't bump to `0.38`+ without checking first — its `libsqlite3-sys` had a
-  build-script that used an unstable `cfg_select!` feature and failed to compile
-  on stable rustc at the time this was pinned. Re-verify before upgrading.
+- SQLCipher via `rusqlite` (see `crates/infra-sqlite/Cargo.toml`). Before a
+  bump that changes the bundled SQLCipher major version, check that a database
+  created by the previous build still opens — a format change locks users out.
 - Migrations are append-only numbered SQL files in
   `crates/infra-sqlite/src/migrations/`, tracked via a `schema_migrations` table.
   Never edit or renumber a shipped migration — add a new one.
