@@ -2,6 +2,7 @@
 name = "scrat-application"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 scrat-domain.workspace = true

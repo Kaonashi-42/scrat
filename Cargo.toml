@@ -11,6 +11,7 @@ members = [
 [workspace.package]
 version = "0.9.2"
 edition = "2024"
+rust-version = "1.94"
 
 [workspace.dependencies]
 scrat-domain = { path = "crates/domain" }
